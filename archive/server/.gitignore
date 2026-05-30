@@ -1,0 +1,17 @@
+# ============================================================
+#  EduPlay Backend – .gitignore
+# ============================================================
+
+# Node modules – never commit these (too large)
+node_modules/
+
+# Environment variables – contains secrets!
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlay - Gamified Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduPlay</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#class-selection" class="nav-link">Class Selection</a>
+                <a href="#subjects" class="nav-link">Subjects</a>
+                <a href="#games" class="nav-link">Games</a>
+            </div>
+
+            <!-- Guest Nav: shown when NOT logged in -->
+            <div class="nav-auth" id="guest-nav">
+                <button class="btn btn-outline-sm" id="nav-login-btn">Login</button>
+                <button class="btn btn-primary-sm" id="nav-register-btn">Sign Up</button>
+            </div>
+
+            <!-- User Nav: shown when logged in -->
+            <div class="nav-auth nav-user" id="user-nav" style="display:none">
+                <span class="nav-xp" id="nav-xp">⚡ 0 XP</span>
+                <span class="nav-username" id="nav-username">Player</span>
+                <button class="btn btn-outline-sm" id="nav-logout-btn">Logout</button>
+            </div>
+
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-main">Learn, Play, Grow!</span>
+                    <span class="title-sub">Making Education Fun for Rural Students</span>
+                </h1>
+                <p class="hero-description">
+                    Discover the joy of learning through interactive games, quizzes, and educational adventures designed specifically for students aged 6-12.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('class-selection')">
+                        <i class="fas fa-play"></i> Start Learning
+                    </button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('games')">
+                        <i class="fas fa-gamepad"></i> Play Games
+                    </button>
+                </div>
+            </div>
+            <div class="hero-animation">
+                <div class="floating-elements">
+                    <div class="floating-book"><i class="fas fa-book"></i></div>
+                    <div class="floating-calculator"><i class="fas fa-calculator"></i></div>
+                    <div class="floating-globe"><i class="fas fa-globe"></i></div>
+                    <div class="floating-pencil"><i class="fas fa-pencil-alt"></i></div>
+                    <div class="floating-microscope"><i class="fas fa-microscope"></i></div>
+                    <div class="floating-atom"><i class="fas fa-atom"></i></div>
+                </div>
+                <div class="educational-elements"></div>
+            </div>
+        </div>
+        <div class="hero-background">
+            <div class="bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section id="subjects" class="subjects">
+        <div class="container">
+            <h2 class="section-title">Choose Your Adventure</h2>
+            <p class="section-subtitle">Explore different subjects through fun and interactive games</p>
+            
+            <div class="subjects-grid">
+                <div class="subject-card" data-subject="math">
+                    <div class="card-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Mathematics</h3>
+                    <p>Master numbers, shapes, and problem-solving through exciting math adventures!</p>
+                    <div class="card-stats">
+                        <span><i class="fas fa-star"></i> 4.9</span>
+                        <span><i class="fas fa-users"></i> 1.2k students</span>
+                    </div>
+                    <button class="card-btn" onclick="openGame('math')">
+                        <i class="fas fa-play"></i> Start Math Quest
+                    </button>
+                </div>
+
+                <div class="subject-card" data-subject="science">
+                    <div class="card-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Science</h3>
+                    <p>Discover the wonders of nature, experiments, and scientific discoveries!</p>
+                    <div class="card-stats">
+                        <span><i class="fas fa-star"></i> 4.8</span>
+                        <span><i class="fas fa-users"></i> 980 students</span>
+                    </div>
+                    <button class="card-btn" onclick="openGame('science')">
+                        <i class="fas fa-play"></i> Explore Science
+                    </button>
+                </div>
+
+                <div class="subject-card" data-subject="english">
+                    <div class="card-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>English</h3>
+                    <p>Build vocabulary, grammar, and reading skills through interactive stories!</p>
+                    <div class="card-stats">
+                        <span><i class="fas fa-star"></i> 4.7</span>
+                        <span><i class="fas fa-users"></i> 1.5k students</span>
+                    </div>
+                    <button class="card-btn" onclick="openGame('english')">
+                        <i class="fas fa-play"></i> Read & Learn
+                    </button>
+                </div>
+
+                <div class="subject-card" data-subject="social">
+                    <div class="card-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3>Social Studies</h3>
+                    <p>Travel through history, geography, and learn about different cultures!</p>
+                    <div class="card-stats">
+                        <span><i class="fas fa-star"></i> 4.6</span>
+                        <span><i class="fas fa-users"></i> 750 students</span>
+                    </div>
+                    <button class="card-btn" onclick="openGame('social')">
+                        <i class="fas fa-play"></i> Explore World
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Selection Section -->
+    <section id="class-selection" class="class-selection">
+        <div class="container">
+            <h2 class="section-title">Select Your Class Level</h2>
+            <p class="section-subtitle">Choose your grade to access age-appropriate content and difficulty levels</p>
+            
+            <div class="class-grid">
+                <div class="class-card" data-class="6" onclick="selectClass(6)">
+                    <div class="class-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Class 6</h3>
+                    <p>Foundation Level</p>
+                    <div class="difficulty-indicator">
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot"></span>
+                        <span class="difficulty-dot"></span>
+                    </div>
+                </div>
+                
+                <div class="class-card" data-class="7" onclick="selectClass(7)">
+                    <div class="class-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Class 7</h3>
+                    <p>Growing Level</p>
+                    <div class="difficulty-indicator">
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot"></span>
+                    </div>
+                </div>
+                
+                <div class="class-card" data-class="8" onclick="selectClass(8)">
+                    <div class="class-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h3>Class 8</h3>
+                    <p>Developing Level</p>
+                    <div class="difficulty-indicator">
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                    </div>
+                </div>
+                
+                <div class="class-card" data-class="9" onclick="selectClass(9)">
+                    <div class="class-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Class 9</h3>
+                    <p>Advanced Level</p>
+                    <div class="difficulty-indicator">
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot"></span>
+                    </div>
+                </div>
+                
+                <div class="class-card" data-class="10" onclick="selectClass(10)">
+                    <div class="class-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Class 10</h3>
+                    <p>Expert Level</p>
+                    <div class="difficulty-indicator">
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                    </div>
+                </div>
+                
+                <div class="class-card" data-class="11-12" onclick="selectClass('11-12')">
+                    <div class="class-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Class 11-12</h3>
+                    <p>Master Level</p>
+                    <div class="difficulty-indicator">
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                        <span class="difficulty-dot active"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games" class="games">
+        <div class="container">
+            <h2 class="section-title">Interactive Learning Games</h2>
+            <p class="section-subtitle">Choose your preferred learning style and game type</p>
+            
+            <!-- Game Type Tabs -->
+            <div class="game-type-tabs">
+                <button class="game-tab active" data-game-type="quiz" onclick="switchGameType('quiz')">
+                    <i class="fas fa-question-circle"></i> Quizzes
+                </button>
+                <button class="game-tab" data-game-type="puzzle" onclick="switchGameType('puzzle')">
+                    <i class="fas fa-puzzle-piece"></i> Puzzles
+                </button>
+                <button class="game-tab" data-game-type="dragdrop" onclick="switchGameType('dragdrop')">
+                    <i class="fas fa-hand-paper"></i> Drag & Drop
+                </button>
+                <button class="game-tab" data-game-type="story" onclick="switchGameType('story')">
+                    <i class="fas fa-book-open"></i> Story Adventures
+                </button>
+            </div>
+            
+            <!-- Multi-tab Container -->
+            <div class="multi-tab-container">
+                <!-- Tab Navigation -->
+                <div class="tab-navigation">
+                    <button class="tab-btn active" data-tab="games" onclick="switchTab('games')">
+                        <i class="fas fa-gamepad"></i> Games
+                    </button>
+                    <button class="tab-btn" data-tab="scores" onclick="switchTab('scores')">
+                        <i class="fas fa-chart-line"></i> Scores
+                    </button>
+                    <button class="tab-btn" data-tab="progress" onclick="switchTab('progress')">
+                        <i class="fas fa-trophy"></i> Progress
+                    </button>
+                </div>
+                
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- Games Tab -->
+                    <div id="games-tab" class="tab-panel active">
+                        <div class="games-container">
+                            <!-- Quiz Games -->
+                            <div id="quiz-games" class="game-type-panel active">
+                                <div class="subject-game-grid">
+                                    <div class="subject-game-card" onclick="openGame('math', 'quiz')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-calculator"></i>
+                                        </div>
+                                        <h3>Math Quiz</h3>
+                                        <p>Test your mathematical knowledge with interactive quizzes</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.9</span>
+                                            <span><i class="fas fa-users"></i> 1.2k</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="subject-game-card" onclick="openGame('science', 'quiz')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-flask"></i>
+                                        </div>
+                                        <h3>Science Quiz</h3>
+                                        <p>Explore scientific concepts through challenging questions</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.8</span>
+                                            <span><i class="fas fa-users"></i> 980</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="subject-game-card" onclick="openGame('english', 'quiz')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-book-open"></i>
+                                        </div>
+                                        <h3>English Quiz</h3>
+                                        <p>Master language skills with vocabulary and grammar quizzes</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.7</span>
+                                            <span><i class="fas fa-users"></i> 1.5k</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="subject-game-card" onclick="openGame('social', 'quiz')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-globe-americas"></i>
+                                        </div>
+                                        <h3>Social Studies Quiz</h3>
+                                        <p>Discover history, geography, and cultural knowledge</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.6</span>
+                                            <span><i class="fas fa-users"></i> 750</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Puzzle Games -->
+                            <div id="puzzle-games" class="game-type-panel">
+                                <div class="subject-game-grid">
+                                    <div class="subject-game-card" onclick="openGame('math', 'puzzle')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-puzzle-piece"></i>
+                                        </div>
+                                        <h3>Math Puzzles</h3>
+                                        <p>Solve number puzzles, Sudoku, and mathematical brain teasers</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.9</span>
+                                            <span><i class="fas fa-users"></i> 890</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="subject-game-card" onclick="openGame('science', 'puzzle')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-atom"></i>
+                                        </div>
+                                        <h3>Science Puzzles</h3>
+                                        <p>Unlock scientific mysteries through logic puzzles and experiments</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.8</span>
+                                            <span><i class="fas fa-users"></i> 720</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="subject-game-card" onclick="openGame('english', 'puzzle')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-spell-check"></i>
+                                        </div>
+                                        <h3>Word Puzzles</h3>
+                                        <p>Crosswords, word searches, and vocabulary building puzzles</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.7</span>
+                                            <span><i class="fas fa-users"></i> 1.1k</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="subject-game-card" onclick="openGame('social', 'puzzle')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-map"></i>
+                                        </div>
+                                        <h3>Geography Puzzles</h3>
+                                        <p>Map puzzles, historical timeline challenges, and cultural mysteries</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.6</span>
+                                            <span><i class="fas fa-users"></i> 650</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Drag & Drop Games -->
+                            <div id="dragdrop-games" class="game-type-panel">
+                                <div class="subject-game-grid">
+                                    <div class="subject-game-card" onclick="openGame('math', 'dragdrop')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-hand-paper"></i>
+                                        </div>
+                                        <h3>Math Sorting</h3>
+                                        <p>Drag and drop numbers, equations, and mathematical concepts</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.9</span>
+                                            <span><i class="fas fa-users"></i> 950</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="subject-game-card" onclick="openGame('science', 'dragdrop')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-microscope"></i>
+                                        </div>
+                                        <h3>Science Classification</h3>
+                                        <p>Sort elements, classify organisms, and organize scientific data</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.8</span>
+                                            <span><i class="fas fa-users"></i> 780</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="subject-game-card" onclick="openGame('english', 'dragdrop')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-language"></i>
+                                        </div>
+                                        <h3>Grammar Builder</h3>
+                                        <p>Construct sentences, match words, and build proper grammar</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.7</span>
+                                            <span><i class="fas fa-users"></i> 1.2k</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="subject-game-card" onclick="openGame('social', 'dragdrop')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-flag"></i>
+                                        </div>
+                                        <h3>World Builder</h3>
+                                        <p>Place countries, match capitals, and organize historical events</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.6</span>
+                                            <span><i class="fas fa-users"></i> 680</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Story Adventure Games -->
+                            <div id="story-games" class="game-type-panel">
+                                <div class="subject-game-grid">
+                                    <div class="subject-game-card" onclick="openGame('math', 'story')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-calculator"></i>
+                                        </div>
+                                        <h3>Math Adventure</h3>
+                                        <p>Embark on mathematical quests and solve problems in story format</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.9</span>
+                                            <span><i class="fas fa-users"></i> 1.1k</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="subject-game-card" onclick="openGame('science', 'story')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-rocket"></i>
+                                        </div>
+                                        <h3>Science Explorer</h3>
+                                        <p>Journey through scientific discoveries and conduct virtual experiments</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.8</span>
+                                            <span><i class="fas fa-users"></i> 920</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="subject-game-card" onclick="openGame('english', 'story')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-book-reader"></i>
+                                        </div>
+                                        <h3>Literary Quest</h3>
+                                        <p>Choose your own adventure stories with language learning elements</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.7</span>
+                                            <span><i class="fas fa-users"></i> 1.3k</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="subject-game-card" onclick="openGame('social', 'story')">
+                                        <div class="game-icon">
+                                            <i class="fas fa-history"></i>
+                                        </div>
+                                        <h3>Time Traveler</h3>
+                                        <p>Travel through history and explore different cultures and civilizations</p>
+                                        <div class="game-stats">
+                                            <span><i class="fas fa-star"></i> 4.6</span>
+                                            <span><i class="fas fa-users"></i> 750</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Scores Tab -->
+                    <div id="scores-tab" class="tab-panel">
+                        <div class="scores-dashboard">
+                            <h3>Your Performance Dashboard</h3>
+                            <div class="scores-grid">
+                                <div class="score-card">
+                                    <h4>Mathematics</h4>
+                                    <div class="score-value" id="math-total-score">0</div>
+                                    <div class="score-breakdown">
+                                        <span>Quizzes: <span id="math-quiz-score">0</span></span>
+                                        <span>Puzzles: <span id="math-puzzle-score">0</span></span>
+                                        <span>Drag & Drop: <span id="math-dragdrop-score">0</span></span>
+                                        <span>Stories: <span id="math-story-score">0</span></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="score-card">
+                                    <h4>Science</h4>
+                                    <div class="score-value" id="science-total-score">0</div>
+                                    <div class="score-breakdown">
+                                        <span>Quizzes: <span id="science-quiz-score">0</span></span>
+                                        <span>Puzzles: <span id="science-puzzle-score">0</span></span>
+                                        <span>Drag & Drop: <span id="science-dragdrop-score">0</span></span>
+                                        <span>Stories: <span id="science-story-score">0</span></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="score-card">
+                                    <h4>English</h4>
+                                    <div class="score-value" id="english-total-score">0</div>
+                                    <div class="score-breakdown">
+                                        <span>Quizzes: <span id="english-quiz-score">0</span></span>
+                                        <span>Puzzles: <span id="english-puzzle-score">0</span></span>
+                                        <span>Drag & Drop: <span id="english-dragdrop-score">0</span></span>
+                                        <span>Stories: <span id="english-story-score">0</span></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="score-card">
+                                    <h4>Social Studies</h4>
+                                    <div class="score-value" id="social-total-score">0</div>
+                                    <div class="score-breakdown">
+                                        <span>Quizzes: <span id="social-quiz-score">0</span></span>
+                                        <span>Puzzles: <span id="social-puzzle-score">0</span></span>
+                                        <span>Drag & Drop: <span id="social-dragdrop-score">0</span></span>
+                                        <span>Stories: <span id="social-story-score">0</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Tab -->
+                    <div id="progress-tab" class="tab-panel">
+                        <div class="progress-dashboard">
+                            <h3>Learning Progress & Achievements</h3>
+                            <div class="progress-stats">
+                                <div class="stat-card">
+                                    <i class="fas fa-trophy"></i>
+                                    <h4>Total Score</h4>
+                                    <div class="stat-value" id="total-score-display">0</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-medal"></i>
+                                    <h4>Badges Earned</h4>
+                                    <div class="stat-value" id="badges-earned-display">0</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-clock"></i>
+                                    <h4>Study Time</h4>
+                                    <div class="stat-value" id="study-time-display">0 min</div>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <h4>Class Level</h4>
+                                    <div class="stat-value" id="current-class-display">Not Selected</div>
+                                </div>
+                            </div>
+                            
+                            <div class="achievements-section">
+                                <h4>Recent Achievements</h4>
+                                <div class="achievement-list" id="achievement-list-display">
+                                    <div class="achievement-item">
+                                        <i class="fas fa-star"></i>
+                                        <span>Welcome to EduPlay! 🎉</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Enhanced Games & Quizzes Section for Multiple Age Groups -->
+    <section id="games-enhanced" class="games-enhanced-section">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-gamepad"></i> Explore Games & Quizzes by Class</h2>
+            <div class="class-tabs">
+                <button class="class-tab active" data-class="primary">Primary (Class 1-5)</button>
+                <button class="class-tab" data-class="secondary">Secondary (Class 6-10)</button>
+                <button class="class-tab" data-class="senior">Senior Secondary (Class 11-12)</button>
+            </div>
+            <div class="games-content">
+                <!-- Primary Section -->
+                <div class="games-group" id="primary-group">
+                    <h3>For Primary Students (Class 1-5)</h3>
+                    <div class="games-list">
+                        <div class="game-card">
+                            <i class="fas fa-question-circle"></i>
+                            <h4>Fun Quizzes</h4>
+                            <p>Colorful, interactive quizzes on basic Math, English, and Science.</p>
+                            <button class="btn btn-primary" onclick="selectClass(6); openGame('math', 'quiz')">Play Quiz</button>
+                        </div>
+                        <div class="game-card">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <h4>Puzzle Games</h4>
+                            <p>Jigsaw puzzles, matching games, and simple logic puzzles to boost thinking skills.</p>
+                            <button class="btn btn-secondary" onclick="selectClass(6); openGame('math', 'puzzle')">Try Puzzle</button>
+                        </div>
+                        <div class="game-card">
+                            <i class="fas fa-arrows-alt"></i>
+                            <h4>Drag & Drop</h4>
+                            <p>Arrange numbers, words, or images in the correct order with fun drag-and-drop activities.</p>
+                            <button class="btn btn-primary" onclick="selectClass(6); openGame('math', 'dragdrop')">Start Activity</button>
+                        </div>
+                        <div class="game-card">
+                            <i class="fas fa-book-open"></i>
+                            <h4>Story Adventures</h4>
+                            <p>Choose-your-own-adventure stories to improve reading and decision-making.</p>
+                            <button class="btn btn-secondary" onclick="selectClass(6); openGame('math', 'story')">Read & Play</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Secondary Section -->
+                <div class="games-group" id="secondary-group" style="display:none;">
+                    <h3>For Secondary Students (Class 6-10)</h3>
+                    <div class="games-list">
+                        <div class="game-card">
+                            <i class="fas fa-question-circle"></i>
+                            <h4>Subject Quizzes</h4>
+                            <p>Challenging quizzes in Math, Science, Social Studies, and Languages.</p>
+                            <button class="btn btn-primary" onclick="selectClass(8); openGame('science', 'quiz')">Take Quiz</button>
+                        </div>
+                        <div class="game-card">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <h4>Logic & Strategy Puzzles</h4>
+                            <p>Sudoku, crosswords, and brain teasers to sharpen your mind.</p>
+                            <button class="btn btn-secondary" onclick="selectClass(8); openGame('science', 'puzzle')">Solve Puzzle</button>
+                        </div>
+                        <div class="game-card">
+                            <i class="fas fa-arrows-alt"></i>
+                            <h4>Advanced Drag & Drop</h4>
+                            <p>Interactive sorting, classification, and diagram-building activities.</p>
+                            <button class="btn btn-primary" onclick="selectClass(8); openGame('science', 'dragdrop')">Start Activity</button>
+                        </div>
+                        <div class="game-card">
+                            <i class="fas fa-route"></i>
+                            <h4>Story-Based Challenges</h4>
+                            <p>Interactive stories with subject-based decision points and problem-solving.</p>
+                            <button class="btn btn-secondary" onclick="selectClass(8); openGame('science', 'story')">Begin Adventure</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Senior Secondary Section -->
+                <div class="games-group" id="senior-group" style="display:none;">
+                    <h3>For Senior Secondary Students (Class 11-12)</h3>
+                    <div class="games-list">
+                        <div class="game-card">
+                            <i class="fas fa-question-circle"></i>
+                            <h4>Competitive Quizzes</h4>
+                            <p>MCQs and timed quizzes for board exam prep in Physics, Chemistry, Math, Biology, and more.</p>
+                            <button class="btn btn-primary" onclick="selectClass('11-12'); openGame('english', 'quiz')">Attempt Quiz</button>
+                        </div>
+                        <div class="game-card">
+                            <i class="fas fa-chess"></i>
+                            <h4>Complex Puzzles & Case Studies</h4>
+                            <p>Case-based reasoning, analytical puzzles, and real-world problem scenarios.</p>
+                            <button class="btn btn-secondary" onclick="selectClass('11-12'); openGame('english', 'puzzle')">Try Challenge</button>
+                        </div>
+                        <div class="game-card">
+                            <i class="fas fa-arrows-alt"></i>
+                            <h4>Subject Mapping</h4>
+                            <p>Drag and drop to build mind maps, flowcharts, and concept diagrams for revision.</p>
+                            <button class="btn btn-primary" onclick="selectClass('11-12'); openGame('english', 'dragdrop')">Start Mapping</button>
+                        </div>
+                        <div class="game-card">
+                            <i class="fas fa-book-reader"></i>
+                            <h4>Interactive Story Simulations</h4>
+                            <p>Scenario-based adventures for decision making in real-life and academic contexts.</p>
+                            <button class="btn btn-secondary" onclick="selectClass('11-12'); openGame('english', 'story')">Simulate Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-graduation-cap"></i> EduPlay</h3>
+                    <p>Making education accessible and fun for rural students worldwide.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#class-selection">Class Selection</a></li>
+                        <li><a href="#subjects">Subjects</a></li>
+                        <li><a href="#games">Games</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> info@eduplay.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EduPlay. All rights reserved. Designed for rural education.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         AUTH MODAL  –  Login & Register
+    ============================================================ -->
+    <div id="auth-modal" class="auth-modal-overlay">
+        <div class="auth-modal">
+            <!-- Close button -->
+            <button class="auth-modal-close" id="close-auth-modal">&times;</button>
+
+            <!-- Logo -->
+            <div class="auth-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduPlay</span>
+            </div>
+
+            <!-- Tab Switcher -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="register">Sign Up</button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form class="auth-form active" id="login-form">
+                <div class="auth-field">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="your@email.com" required />
+                </div>
+                <div class="auth-field">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Your password" required />
+                </div>
+                <button type="submit" class="btn btn-primary auth-submit" id="login-btn" data-default-text="Login">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a href="#" onclick="AuthUI.switchTab('register'); return false;">Sign Up</a>
+                </p>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form class="auth-form" id="register-form">
+                <div class="auth-field">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" placeholder="Choose a cool username" required minlength="3" maxlength="20" />
+                </div>
+                <div class="auth-field">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" placeholder="your@email.com" required />
+                </div>
+                <div class="auth-field">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" placeholder="Min. 6 characters" required minlength="6" />
+                </div>
+                <div class="auth-field">
+                    <label for="reg-class">Class Level</label>
+                    <select id="reg-class">
+                        <option value="1">Class 1</option>
+                        <option value="2">Class 2</option>
+                        <option value="3">Class 3</option>
+                        <option value="4">Class 4</option>
+                        <option value="5" selected>Class 5</option>
+                        <option value="6">Class 6</option>
+                        <option value="7">Class 7</option>
+                        <option value="8">Class 8</option>
+                        <option value="9">Class 9</option>
+                        <option value="10">Class 10</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary auth-submit" id="register-btn" data-default-text="Create Account">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="#" onclick="AuthUI.switchTab('login'); return false;">Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Load API client BEFORE script.js so auth functions are available -->
+    <script src="api.js"></script>
+    <script src="script.js"></script>
+    <script src="game-engine.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabs = document.querySelectorAll('.class-tab');
+        const groups = {
+            primary: document.getElementById('primary-group'),
+            secondary: document.getElementById('secondary-group'),
+            senior: document.getElementById('senior-group')
+        };
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                Object.keys(groups).forEach(key => groups[key].style.display = 'none');
+                groups[tab.getAttribute('data-class')].style.display = '';
+            });
+        });
+    });
+    </script>
+</body>
+</html>
